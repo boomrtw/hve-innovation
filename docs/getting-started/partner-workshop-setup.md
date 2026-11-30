@@ -122,16 +122,45 @@ Start a new Copilot Chat session, select **RPI Agent**, and use this prompt to c
 
 ```text
 Create a session-context artifact only.
+Create a session-context artifact only.
 
-Session name: [short name for this workshop]
-Topic: [topic or use case]
+Session name: handwritten-form-ocr
+Topic: OCR interpretation of handwritten application forms where applicants
+write beyond a field’s available space, add continuation text above or near
+the field with arrows indicating where it belongs, or cross out incorrect
+text and write corrections. The use case is to associate overflow text with
+the correct field, preserve the intended reading order, distinguish crossed-out
+text from intended final entries, and flag ambiguous cases for human review.
 Evidence location: [approved path, controlled link, or source system]
-Date: [YYYY-MM-DD]
+Date: 2026-11-30
 
 Create the artifact at
-`.copilot-tracking/research/[YYYY-MM-DD]/[session-name]-session-context.md`.
+.copilot-tracking/research/2026-11-30/handwritten-form-ocr-session-context.md.
+
 Record the session name, topic, evidence location, date, evidence boundary,
 and production output roots. Mark it as draft for human review.
+
+Evidence boundary: Reference only approved evidence at the specified location.
+Do not copy application forms, images, personal information, or extracted
+customer text into the repository.
+
+Production output roots: Not yet confirmed; record as pending human review.
+
+Do not start research, draft requirements, create backlog items, or copy
+sensitive evidence into the repository.
+
+Create the artifact at
+.copilot-tracking/research/2026-11-30/handwritten-form-ocr-session-context.md.
+
+Record the session name, topic, evidence location, date, evidence boundary,
+and production output roots. Mark it as draft for human review.
+
+Evidence boundary: Reference only approved evidence at the specified location.
+Do not copy application forms, images, personal information, or extracted
+customer text into the repository.
+
+Production output roots: Not yet confirmed; record as pending human review.
+
 Do not start research, draft requirements, create backlog items, or copy
 sensitive evidence into the repository.
 ```
