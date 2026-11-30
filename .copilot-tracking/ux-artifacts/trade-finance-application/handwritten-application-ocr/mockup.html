@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trade Finance | OCR Review Mockup</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --purple-950: #28123f;
+      --purple-900: #351650;
+      --purple-800: #4a216b;
+      --purple-700: #62338a;
+      --purple-100: #f0e8f6;
+      --ink: #25232b;
+      --muted: #716d78;
+      --line: #e7e3eb;
+      --surface: #fff;
+      --canvas: #f5f4f7;
+      --green: #277451;
+      --green-bg: #eaf5ee;
+      --amber: #925b05;
+      --amber-bg: #fff4dc;
+      --shadow: 0 2px 8px rgb(34 22 48 / 7%);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-size: 14px;
+    }
+
+    button { font: inherit; }
+
+    .topbar {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      gap: 42px;
+      padding: 0 34px;
+      color: #fff;
+      background: var(--purple-900);
+      box-shadow: 0 2px 8px rgb(20 10 30 / 18%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 230px;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: .07em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 55%);
+      border-radius: 9px;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      align-self: stretch;
+      gap: 30px;
+      color: #e2d7e9;
+      font-size: 13px;
+    }
+
+    .nav span {
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .nav .active {
+      color: #fff;
+      font-weight: 650;
+    }
+
+    .nav .active::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: #d3b9eb;
+      content: "";
+    }
+
+    .top-spacer { flex: 1; }
+
+    .avatar {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--purple-900);
+      background: #eee5f4;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .page {
+      width: min(1510px, 100%);
+      margin: 0 auto;
+      padding: 24px 34px 104px;
+    }
+
+    .crumbs {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .crumbs strong { color: #4e4855; font-weight: 600; }
+    .crumb-sep { color: #aaa4b0; }
+
+    .heading-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 7px;
+      font-size: 25px;
+      font-weight: 680;
+      letter-spacing: -.025em;
+    }
+
+    .subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .case-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #514a58;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .case-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c58a27;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 15px 20px;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #89838e;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .step.active { color: var(--purple-800); }
+    .step.done { color: #4f765f; }
+
+    .step-number {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border: 1px solid #d5d0da;
+      border-radius: 50%;
+      font-size: 11px;
+    }
+
+    .step.active .step-number {
+      border-color: var(--purple-700);
+      color: #fff;
+      background: var(--purple-700);
+    }
+
+    .step.done .step-number {
+      border-color: #9dc1a9;
+      color: #fff;
+      background: #5b8c6b;
+    }
+
+    .step-line {
+      width: clamp(35px, 8vw, 130px);
+      height: 1px;
+      margin: 0 18px;
+      background: #ded9e2;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 252px minmax(380px, 1fr) minmax(440px, 1.06fr);
+      align-items: start;
+      gap: 16px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 680;
+    }
+
+    .muted-small { color: var(--muted); font-size: 11px; }
+
+    .documents { padding-bottom: 14px; }
+
+    .group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 17px 15px 8px;
+      color: #706a76;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .doc-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 3px 8px;
+      padding: 11px 9px;
+      border-radius: 8px;
+      color: #4f4a55;
+      font-size: 12px;
+    }
+
+    .doc-row.selected {
+      border: 1px solid #e2d5ee;
+      color: var(--purple-900);
+      background: #f7f1fb;
+    }
+
+    .file-icon {
+      display: grid;
+      flex: 0 0 31px;
+      width: 31px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid #eadfe9;
+      border-radius: 5px;
+      color: #9e3f55;
+      background: #fff8f8;
+      font-size: 9px;
+      font-weight: 750;
+    }
+
+    .doc-name { min-width: 0; flex: 1; }
+    .doc-name strong {
+      display: block;
+      overflow: hidden;
+      font-size: 11px;
+      font-weight: 650;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .doc-name small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .doc-check {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .document-card, .results-card { min-height: 682px; }
+
+    .viewer-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #625c69;
+      font-size: 11px;
+    }
+
+    .tool-chip {
+      display: grid;
+      width: 27px;
+      height: 27px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #5d5664;
+      background: #fff;
+      font-size: 15px;
+    }
+
+    .paper-stage {
+      display: flex;
+      justify-content: center;
+      min-height: 615px;
+      padding: 20px 14px;
+      background: #efedf1;
+    }
+
+    .paper {
+      width: min(100%, 418px);
+      min-height: 563px;
+      padding: 22px 24px;
+      border: 1px solid #e4e0dc;
+      background: #fffefa;
+      box-shadow: 0 3px 12px rgb(35 28 40 / 12%);
+      color: #423e3a;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .paper-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #4d4851;
+    }
+
+    .paper-logo {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid #a69da5;
+      border-radius: 50%;
+      color: var(--purple-800);
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .paper-bank {
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+      font-weight: 750;
+      letter-spacing: .1em;
+    }
+
+    .paper-title {
+      margin: 17px 0 16px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 750;
+      line-height: 1.45;
+      letter-spacing: .02em;
+    }
+
+    .paper-field {
+      position: relative;
+      min-height: 47px;
+      padding: 8px 7px 6px;
+      border: 1px solid #d9d4ce;
+      border-bottom: 0;
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+    }
+
+    .paper-field:last-of-type { border-bottom: 1px solid #d9d4ce; }
+
+    .paper-label {
+      display: block;
+      margin-bottom: 5px;
+      color: #78716d;
+      font-size: 7px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .paper-value {
+      color: #27232a;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+    }
+
+    .paper-field.highlight {
+      border: 1px solid #ba8ad7;
+      background: #faf5fd;
+    }
+
+    .paper-field.highlight + .paper-field { border-top: 0; }
+
+    .paper-note {
+      margin-top: 12px;
+      color: #817a75;
+      font-family: Arial, sans-serif;
+      font-size: 7px;
+      line-height: 1.5;
+    }
+
+    .page-number {
+      margin-top: 17px;
+      color: #96908a;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 8px;
+    }
+
+    .results-head {
+      align-items: flex-start;
+      padding-top: 14px;
+      padding-bottom: 12px;
+    }
+
+    .results-title { display: flex; flex-direction: column; gap: 4px; }
+    .results-title span { color: var(--muted); font-size: 11px; }
+
+    .results-body { padding: 14px; }
+
+    .info-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      border: 1px solid #ded2eb;
+      border-radius: 8px;
+      color: #51435f;
+      background: #f8f4fc;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .info-icon {
+      display: grid;
+      flex: 0 0 17px;
+      width: 17px;
+      height: 17px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--purple-700);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .results-label {
+      margin: 14px 0 8px;
+      color: #76707c;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .field-table-head, .field-row {
+      display: grid;
+      grid-template-columns: minmax(105px, .8fr) minmax(125px, 1.05fr) minmax(140px, 1.1fr) 62px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+    }
+
+    .field-table-head {
+      border: 1px solid var(--line);
+      border-radius: 7px 7px 0 0;
+      color: #77717d;
+      background: #f8f7f9;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .field-group {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-top: 0;
+      background: #fff;
+    }
+
+    .field-group:last-of-type {
+      border-radius: 0 0 7px 7px;
+    }
+
+    .field-group-title {
+      padding: 8px 9px;
+      color: var(--purple-800);
+      background: #f5f0f8;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .field-row {
+      min-height: 39px;
+      border-top: 1px solid #efedf1;
+    }
+
+    .field-row.flagged {
+      background: #fffaf0;
+    }
+
+    .field-name {
+      color: #68616e;
+      font-size: 10px;
+      font-weight: 550;
+    }
+
+    .field-value {
+      overflow-wrap: anywhere;
+      color: #28242d;
+      font-size: 10px;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .field-value .subvalue {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 450;
+    }
+
+    .field-correction input {
+      width: 100%;
+      min-width: 0;
+      height: 29px;
+      padding: 0 7px;
+      border: 1px solid #d9c9ad;
+      border-radius: 5px;
+      color: #342d24;
+      background: #fff;
+      font: inherit;
+      font-size: 10px;
+    }
+
+    .field-correction input::placeholder { color: #8d857b; }
+    .field-correction.empty { color: #aaa5ad; font-size: 10px; text-align: center; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border-radius: 20px;
+      font-size: 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status.review { color: var(--amber); background: var(--amber-bg); }
+    .status.extracted { color: #615a68; background: #f1eff3; }
+
+    .review-callout {
+      padding: 12px;
+      margin-top: 12px;
+      border: 1px solid #efd9a8;
+      border-radius: 8px;
+      background: #fffaf0;
+    }
+
+    .review-callout-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #704b0c;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .review-callout p {
+      margin: 7px 0 0;
+      color: #6f6250;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .crossout-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 11px;
+      margin-top: 12px;
+      border-radius: 7px;
+      color: #5c5760;
+      background: #f5f3f6;
+      font-size: 10px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      padding: 12px 34px;
+      border-top: 1px solid var(--line);
+      background: rgb(255 255 255 / 96%);
+      box-shadow: 0 -3px 12px rgb(34 22 48 / 5%);
+    }
+
+    .footer-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #625c69;
+      font-size: 11px;
+    }
+
+    .footer-note strong { color: #352c3d; }
+
+    .footer-actions { display: flex; gap: 10px; }
+
+    .btn {
+      min-height: 38px;
+      padding: 0 15px;
+      border: 1px solid #d6d1db;
+      border-radius: 7px;
+      color: #514a58;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .btn.primary {
+      border-color: var(--purple-800);
+      color: #fff;
+      background: var(--purple-800);
+      box-shadow: 0 2px 4px rgb(53 22 80 / 15%);
+    }
+
+    .mockup-tag {
+      position: fixed;
+      right: 12px;
+      bottom: 82px;
+      padding: 6px 9px;
+      border: 1px solid #e4d7ed;
+      border-radius: 6px;
+      color: #67487d;
+      background: #fbf8fd;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1180px) {
+      .workspace { grid-template-columns: 220px minmax(320px, 1fr); }
+      .results-card { grid-column: 2; }
+      .documents { grid-row: span 2; }
+      .document-card, .results-card { min-height: auto; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { gap: 16px; padding: 0 16px; }
+      .brand { min-width: auto; }
+      .nav { display: none; }
+      .page { padding: 18px 14px 108px; }
+      .heading-row { align-items: flex-start; flex-direction: column; }
+      .stepper { overflow-x: auto; padding: 12px; }
+      .step-line { width: 24px; margin: 0 8px; }
+      .workspace { grid-template-columns: 1fr; }
+      .documents, .results-card { grid-column: auto; grid-row: auto; }
+      .document-card { min-height: auto; }
+      .paper-stage { min-height: 0; }
+      .field-table-head, .field-row {
+        grid-template-columns: minmax(90px, .8fr) minmax(110px, 1fr);
+      }
+      .field-table-head span:nth-child(3), .field-table-head span:nth-child(4),
+      .field-correction, .field-row .status { grid-column: 2; }
+      .field-table-head span:nth-child(3), .field-table-head span:nth-child(4) { display: none; }
+      .field-correction.empty { display: none; }
+      .field-correction:not(.empty) { grid-row: 2; }
+      .field-row .status { grid-row: 3; justify-self: start; }
+      .bottom-bar { align-items: flex-start; flex-direction: column; gap: 10px; padding: 10px 14px; }
+      .footer-actions { width: 100%; }
+      .footer-actions .btn { flex: 1; }
+      .mockup-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">TF</span> TRADE FINANCE</div>
+    <nav class="nav" aria-label="Primary navigation">
+      <span>Workspace</span>
+      <span>Applications</span>
+      <span class="active">Document review</span>
+    </nav>
+    <div class="top-spacer"></div>
+    <div class="avatar" aria-label="TSA reviewer">TA</div>
+  </header>
+
+  <main class="page">
+    <div class="crumbs">
+      <span>Trade Finance</span><span class="crumb-sep">/</span>
+      <span>Document review</span><span class="crumb-sep">/</span>
+      <strong>TF-6968</strong>
+    </div>
+
+    <section class="heading-row" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Review OCR results</h1>
+        <p class="subtitle">Check extracted application fields against the source document.</p>
+      </div>
+      <div class="case-pill"><span class="dot"></span> In review <span aria-hidden="true">·</span> TF-6968</div>
+    </section>
+
+    <section class="stepper" aria-label="Application workflow">
+      <div class="step done"><span class="step-number">✓</span><span>Documents</span></div>
+      <span class="step-line"></span>
+      <div class="step active"><span class="step-number">2</span><span>OCR review</span></div>
+      <span class="step-line"></span>
+      <div class="step"><span class="step-number">3</span><span>Submit to Operation</span></div>
+    </section>
+
+    <section class="workspace" aria-label="OCR application review">
+      <aside class="card documents" aria-labelledby="documents-title">
+        <div class="card-head">
+          <h2 id="documents-title">Documents</h2>
+          <span class="muted-small">1 file</span>
+        </div>
+        <div class="group-label"><span>Application</span><span>1</span></div>
+        <div class="doc-row selected" aria-current="page">
+          <span class="file-icon">PDF</span>
+          <span class="doc-name">
+            <strong>Appform_6968.pdf</strong>
+            <small>Application form · 1 page</small>
+          </span>
+          <span class="doc-check" aria-label="Selected">✓</span>
+        </div>
+        <div class="group-label"><span>Supporting documents</span><span>0</span></div>
+        <div class="doc-row">
+          <span class="muted-small">No supporting documents</span>
+        </div>
+      </aside>
+
+      <section class="card document-card" aria-labelledby="source-title">
+        <div class="card-head">
+          <h2 id="source-title">Source document</h2>
+          <div class="viewer-tools">
+            <span>Page 1 of 1</span>
+            <button class="tool-chip" type="button" aria-label="Zoom out">−</button>
+            <button class="tool-chip" type="button" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="paper-stage">
+          <article class="paper" aria-label="Illustrative application document preview">
+            <div class="paper-top">
+              <span class="paper-logo">SCB</span>
+              <span class="paper-bank">TRADE SERVICES</span>
+            </div>
+            <h3 class="paper-title">APPLICATION FOR ISSUANCE<br>OF DOCUMENTARY CREDIT</h3>
+            <div class="paper-field">
+              <span class="paper-label">Applicant</span>
+              <span class="paper-value">TOP EASY CO., LTD.</span>
+            </div>
+            <div class="paper-field highlight">
+              <span class="paper-label">Beneficiary</span>
+              <span class="paper-value">HEBEI WORUNDA INTERNATIONAL TRADE CO., LTD.</span>
+            </div>
+            <div class="paper-field">
+              <span class="paper-label">Currency and amount</span>
+              <span class="paper-value">USD 80,917.20</span>
+            </div>
+            <div class="paper-field">
+              <span class="paper-label">Expiry date</span>
+              <span class="paper-value">30/11/2026</span>
+            </div>
+            <div class="paper-field">
+              <span class="paper-label">Latest shipment date</span>
+              <span class="paper-value">05/11/2026</span>
+            </div>
+            <div class="paper-field">
+              <span class="paper-label">Port of loading / final destination</span>
+              <span class="paper-value">Xingang Port, China / Yangon, Myanmar</span>
+            </div>
+            <div class="paper-field">
+              <span class="paper-label">Trade term</span>
+              <span class="paper-value">CIF</span>
+            </div>
+            <div class="paper-note">Illustrative preview for layout only; refer to the supplied source form for the original marks and page image.</div>
+            <div class="page-number">1</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card results-card" aria-labelledby="results-title">
+        <div class="card-head results-head">
+          <div class="results-title">
+            <h2 id="results-title">Extracted fields</h2>
+            <span>Compare each value with its source mark</span>
+          </div>
+          <span class="muted-small">Full sample field list</span>
+        </div>
+        <div class="results-body">
+          <div class="info-banner">
+            <span class="info-icon">i</span>
+            <span>Values can be linked by position, vertical alignment, or a handwritten arrow. Crossed-out text is excluded. Fields needing review include an editable correction box.</span>
+          </div>
+
+          <div class="field-table-head" aria-hidden="true">
+            <span>Form field</span><span>OCR value</span><span>User correction</span><span>Status</span>
+          </div>
+
+          <section class="field-group" aria-label="Application and parties">
+            <div class="field-group-title">Application and parties</div>
+            <div class="field-row">
+              <span class="field-name">Application request</span><span class="field-value">Issue an irrevocable letter of credit to The Siam Commercial Bank Public Company Limited</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Application date</span><span class="field-value">10 SEP 2026</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row flagged">
+              <span class="field-name">Handwritten date mark</span><span class="field-value">23 09 <span class="subvalue">Association with issue date is unclear</span></span>
+              <span class="field-correction"><input type="text" aria-label="Correct handwritten date mark" placeholder="Enter corrected value"></span><span class="status review">Review</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Applicant name</span><span class="field-value">TOP EASY CO., LTD.</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Applicant address</span><span class="field-value">945 MOO 15 TEPARAK ROAD, BANGSAUTHONG, AMPHUR BANGSAUTHONG, SUMUTPRAKARN, 10570 THAILAND</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Applicant contact person</span><span class="field-value">MRS. SONTAREE YUENYONGLERDSAWAT</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Applicant telephone</span><span class="field-value">02-313-1352-3</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Applicant fax</span><span class="field-value">02-313-1354</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Applicant A/C No.</span><span class="field-value">320-3-03086-0</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Beneficiary name</span><span class="field-value">HEBEI WORUNDA INTERNATIONAL TRADE CO., LTD.</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Beneficiary address</span><span class="field-value">1-107, NO. 20 BOHAIXI ROAD, CANGZHOU HIGH-TECH DEVELOPMENT ZONE, CANGZHOU, HEBEI, CHINA</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Beneficiary telephone</span><span class="field-value">+86 19031071408</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Beneficiary fax</span><span class="field-value">Blank on source</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row flagged">
+              <span class="field-name">Handwritten beneficiary note</span><span class="field-value">Unclear handwritten note beside address</span>
+              <span class="field-correction"><input type="text" aria-label="Correct handwritten beneficiary note" placeholder="Enter corrected value"></span><span class="status review">Review</span>
+            </div>
+          </section>
+
+          <section class="field-group" aria-label="Advising bank">
+            <div class="field-group-title">Advising bank</div>
+            <div class="field-row">
+              <span class="field-name">Bank name</span><span class="field-value">BANK OF CHINA CANGZHOU BRANCH</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Bank address</span><span class="field-value">NO. 85 JIEFANG WEST ROAD, CANGZHOU CITY, HEBEI PROVINCE, CHINA</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Bank account no.</span><span class="field-value">101942778948</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">SWIFT BIC</span><span class="field-value">BKCHCNBJ220</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+          </section>
+
+          <section class="field-group" aria-label="Credit terms">
+            <div class="field-group-title">Credit terms</div>
+            <div class="field-row">
+              <span class="field-name">Currency</span><span class="field-value">USD — US Dollar</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Amount in figures</span><span class="field-value">USD 80,917.20</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Amount in words</span><span class="field-value">EIGHTY THOUSAND, NINE HUNDRED SEVENTEEN DOLLARS AND TWENTY CENTS</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Amount tolerance</span><span class="field-value">Plus 10%; minus 10%</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Expiry date</span><span class="field-value">30/11/2026</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Partial shipment</span><span class="field-value">Allowed selected; Not allowed unselected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Transshipment</span><span class="field-value">Allowed selected; Not allowed unselected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Trade terms</span><span class="field-value">CIF selected <span class="subvalue">Other choices shown: EXW, FOB, CFR, FAS, FCA, CPT, CIP, DAP, DAT, DDP, Other</span></span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Confirmation request</span><span class="field-value">Not selected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Confirmation commission account</span><span class="field-value">Applicant and Beneficiary options not selected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Transferable credit</span><span class="field-value">Not selected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Credit availability</span><span class="field-value">Beneficiary's drafts in duplicate; at sight selected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Usance period</span><span class="field-value">At ___ days; blank on source</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Draft drawn on</span><span class="field-value">Bank designated by the Issuing Bank</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+          </section>
+
+          <section class="field-group" aria-label="Shipping">
+            <div class="field-group-title">Shipping</div>
+            <div class="field-row">
+              <span class="field-name">Place of receipt</span><span class="field-value">Blank on source</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Port of loading</span><span class="field-value">XINGANG PORT, CHINA</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row flagged">
+              <span class="field-name">Port of discharge</span><span class="field-value">Bangkok / Laem Chabang options; check/arrow association unclear</span>
+              <span class="field-correction"><input type="text" aria-label="Correct port of discharge" placeholder="Enter corrected value"></span><span class="status review">Review</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Final destination</span><span class="field-value">YANGON, MYANMAR</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Latest shipment date</span><span class="field-value">05/11/2026</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+          </section>
+
+          <section class="field-group" aria-label="Documents required">
+            <div class="field-group-title">Documents required</div>
+            <div class="field-row">
+              <span class="field-name">Signed commercial invoice</span><span class="field-value">Selected; 3 originals; copy count blank <span class="subvalue">Indicate FOB value, freight charges, and insurance premium</span></span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Clean on-board bill of lading</span><span class="field-value">Selected; full set required</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Multimodal transport document</span><span class="field-value">Not selected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Transport document instructions</span><span class="field-value">Made out or endorsed to The Siam Commercial Bank Public Company Limited; notify applicant with full address and LC number</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row flagged">
+              <span class="field-name">Freight marking</span><span class="field-value">Prepaid / Collect checkbox association unclear</span>
+              <span class="field-correction"><input type="text" aria-label="Correct freight marking" placeholder="Enter corrected value"></span><span class="status review">Review</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Air waybill</span><span class="field-value">Not selected <span class="subvalue">Made out in the name of the Issuing Bank; freight prepaid/collect and applicant notification instructions shown</span></span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Insurance policy/certificate</span><span class="field-value">Selected; duplicate; 110% of invoice value; blank endorsed; claim payable in Bangkok in same currency</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Institute cargo clauses</span><span class="field-value">Clause A selected; B and C unselected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row flagged">
+              <span class="field-name">War / strike clauses</span><span class="field-value">Checkbox state unclear in scan</span>
+              <span class="field-correction"><input type="text" aria-label="Correct war and strike clauses" placeholder="Enter corrected value"></span><span class="status review">Review</span>
+            </div>
+            <div class="field-row flagged">
+              <span class="field-name">Theft / pilferage clauses</span><span class="field-value">Checkbox state unclear in scan</span>
+              <span class="field-correction"><input type="text" aria-label="Correct theft and pilferage clause selection" placeholder="Enter corrected value"></span><span class="status review">Review</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Institute cargo clauses (Air)</span><span class="field-value">Not selected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Other insurance clauses</span><span class="field-value">Blank on source</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Packing list</span><span class="field-value">Selected; 3 originals; copy count blank</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Certificate of origin</span><span class="field-value">Not selected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row flagged">
+              <span class="field-name">Beneficiary certificate</span><span class="field-value">Handwritten certification text is unclear</span>
+              <span class="field-correction"><input type="text" aria-label="Correct beneficiary certificate text" placeholder="Enter corrected value"></span><span class="status review">Review</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Other documents</span><span class="field-value">Blank on source</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Others as per attachment</span><span class="field-value">Not selected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+          </section>
+
+          <section class="field-group" aria-label="Goods and conditions">
+            <div class="field-group-title">Goods and conditions</div>
+            <div class="field-row">
+              <span class="field-name">Goods description</span><span class="field-value">1. 214 CAN END QUANTITY 6,224,400 PCS. @ 0.0130 USD.</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Documents presented within</span><span class="field-value">___ days after shipment; blank on source</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Bank charges outside Thailand</span><span class="field-value">Beneficiary selected; Applicant unselected</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Amount / quantity allowance</span><span class="field-value">+/- 10% allowed</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Special conditions</span><span class="field-value">Accept master bill of lading from carrier. From other parties such as freight forwarder, agent, etc. are unacceptable.</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Handwritten HS code note</span><span class="field-value">L/C REMIT HS CODE: 830990</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Applicant signature / seal</span><span class="field-value">Signature and company seal present; not transcribed</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+          </section>
+
+          <section class="field-group" aria-label="Bank use only">
+            <div class="field-group-title">For bank use only</div>
+            <div class="field-row flagged">
+              <span class="field-name">LC number</span><span class="field-value">31536-01-0023778 <span class="subvalue">Handwritten; verify against bank record</span></span>
+              <span class="field-correction"><input type="text" aria-label="Correct LC number" placeholder="Enter corrected value"></span><span class="status review">Review</span>
+            </div>
+            <div class="field-row flagged">
+              <span class="field-name">Bank reference / remark</span><span class="field-value">Handwritten entry is unclear</span>
+              <span class="field-correction"><input type="text" aria-label="Correct bank reference or remark" placeholder="Enter corrected value"></span><span class="status review">Review</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Bank approval</span><span class="field-value">Approval/signature area present</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+            <div class="field-row">
+              <span class="field-name">Authorized signature / seal</span><span class="field-value">Present; not transcribed</span>
+              <span class="field-correction empty">—</span><span class="status extracted">Extracted</span>
+            </div>
+          </section>
+
+          <div class="crossout-note">
+            <span aria-hidden="true">✓</span>
+            <span>Crossed-out text is excluded from field values; uncertain strike-through is routed for review.</span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="footer-note"><strong>Example review</strong><span>·</span><span>Resolve flagged fields before submission</span></div>
+    <div class="footer-actions">
+      <button class="btn" type="button">Save progress</button>
+      <button class="btn primary" type="button">Submit to Operation <span aria-hidden="true">→</span></button>
+    </div>
+  </footer>
+  <div class="mockup-tag">Static UI mockup · illustrative data</div>
+</body>
+</html>

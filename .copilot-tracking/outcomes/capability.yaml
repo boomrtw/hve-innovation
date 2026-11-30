@@ -1,0 +1,71 @@
+status: draft_for_human_review
+program: Trade Finance Application
+use_case:
+  name: Handwritten application field extraction
+  description: >-
+    Use OCR to identify the value belonging to each field in a Trade Finance
+    Application, including when the value is above or below the field name or
+    connected to it by a hand-drawn arrow.
+beneficiary:
+  role: unknown
+  need: >-
+    Have each application field associated with its intended, non-crossed-out
+    value; route unclear associations for human review.
+outcome:
+  intended: >-
+    Correctly associate non-crossed-out values with Trade Finance Application
+    fields and send ambiguous cases for human review.
+  measure: unknown
+  baseline: unknown
+  target: unknown
+  timeframe: unknown
+  candidate_indicators_pending_approval:
+    - correct field-value association rate
+    - crossed-out text false-extraction rate
+    - ambiguous-case human-review rate
+product_team_contributions:
+  status: unknown
+  details: >-
+    Product teams, owners, and their contributions were not identified in the
+    available session context.
+capability:
+  name: OCR field-value association
+  required_behavior:
+    - Associate values with their corresponding field even when not adjacent to the field name.
+    - Support values written above or below the field name.
+    - Use a hand-drawn arrow from a field name to a value as an association cue.
+    - Do not extract text identified as crossed out.
+    - Flag uncertain cross-out status or ambiguous field-value associations for human review.
+scope:
+  in_scope:
+    - OCR extraction and field-value association for Trade Finance Application fields.
+    - Exclusion of crossed-out text from extracted values.
+    - Human-review flagging for ambiguous cases.
+  out_of_scope:
+    - Downstream trade-finance decisions, approvals, and processing workflows are not defined here.
+    - Application-specific field inventory and validation rules are not defined here.
+evidence:
+  - source: User request in the current session
+    supports:
+      - Trade Finance Application use case.
+      - Above/below placement and arrow-based field-value association.
+      - Exclusion of crossed-out text and human review for ambiguous cases.
+  - source: .copilot-tracking/research/2026-11-30/handwritten-form-ocr-session-context.md
+    status: Draft for human review
+    limitations:
+      - The user-provided sample application form is illustrative; its approved evidence location and field inventory are not confirmed.
+      - No form content or extracted customer data is reproduced in this definition.
+      - Production output roots are pending human review.
+assumptions:
+  - This capability definition is limited to the OCR field extraction behavior stated in the request.
+dependencies:
+  - Approved Trade Finance Application samples and a field inventory from an authorized source.
+  - Business and domain confirmation of field names, correction conventions, and ambiguous-case criteria.
+  - A defined human-review owner and workflow.
+  - Product-team ownership and contribution mapping.
+unresolved_questions:
+  - Which specific applicant or operational role is the beneficiary?
+  - Which approved evidence source and application-form versions should be used?
+  - What field-level accuracy, false-extraction, and review-rate measures, baselines, targets, and timeframe will define success?
+  - Which product teams contribute, and who owns the shared OCR capability and human-review process?
+  - What confidence or ambiguity criteria should trigger human review?
